@@ -1,0 +1,140 @@
+# DNA infinity / fecundity / self-membrane
+
+<!-- Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP) -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
+A classical toy simulation that tests one question: **can a membrane
+copy a code?** A membrane is a ring of 48 phase oscillators. A code
+is a binary pattern written as phases 0 / π. A child is the parent
+plus copy noise, relaxed under two competing affinities — pinning to
+the template wells (strength `a`) and coupling to neighbours
+(strength `κ`).
+
+This is a logic test, not biology. There is no DNA chemistry, no
+metabolism, no energy budget. It tests whether the *logic* of
+fecundity — copying a code across a membrane — holds, and where it
+breaks.
+
+## Measured results (2026-12-06)
+
+All thresholds were frozen **before** measuring. Viable means
+fidelity ≥ 0.90 (fraction of bits preserved).
+
+### Round 1 — the fecundity switch
+
+- Fecundity falls with copy noise: viable 0.025 → 0.000 as σ goes
+  0.1 → 1.5 (κ=1).
+- Coupling is the switch: at σ=0.5, viable 1.000 at κ≤0.5, 0.050 at
+  κ=1.0, 0.000 at κ≥2. Fidelity 0.998 (κ=0) → 0.642 (κ=4).
+- **Pre-fecundity is real:** at σ=1.5 affinity is still 0.273 with
+  zero viable children; at κ≥2 affinity 0.38/0.26 with zero viable.
+  Affinity without fidelity.
+- **Relaxation corrupts, it does not repair:** at σ=0.1 the raw copy's
+  affinity is 0.995 and relaxation drags it to 0.616.
+- Copy noise barely matters: fidelity flat 0.808 → 0.801 from σ=0.1
+  to 0.8 while raw affinity falls 0.995 → 0.726.
+
+### Round 2 — one number governs fecundity
+
+Phase diagram (viable fraction, σ=0.5, 500 trials):
+
+| κ | a=0.5 | a=1.0 | a=2.0 | a=3.0 |
+|---|-------|-------|-------|-------|
+| 0.50 | 0.046 | 1.000 | 1.000 | 1.000 |
+| 0.60 | 0.038 | 0.958 | 1.000 | 1.000 |
+| 0.70 | 0.002 | 0.328 | 1.000 | 1.000 |
+| 1.00 | 0.000 | 0.044 | 1.000 | 1.000 |
+| 1.50 | 0.000 | 0.000 | 0.048 | 1.000 |
+| 2.00 | 0.000 | 0.000 | 0.034 | 0.334 |
+
+**The boundary collapses onto one number: κ/a ≈ 0.67.** At equal
+rescaled time (τ = a·t), the viable fraction is a function of κ/a
+alone, and the viable/inviable boundary sits at **r₅₀ = 0.67**
+(0.669 / 0.672 / 0.671 / 0.672 across a = 0.5 / 1 / 2 / 3 — identical
+to three decimals). Template affinity must beat neighbour affinity by
+that margin, or the code dies. The coarse round-2 estimate was ≈ 0.6;
+0.67 is the pinned value. Note: the collapse holds at equal rescaled
+time — at fixed step count it breaks in the transition zone, which is
+itself a measurement: absolute scale matters through time, not
+through strength.
+
+- Lineages survive 3 generations where single-generation viability is
+  high (κ=0.5, a=1: 98.2% viable at generation 3; κ=1, a=2: 99.2%).
+- **Mutant lock-in:** at κ=1, a=1, the lineage loses the original code
+  in generation 1 (4.8% viable) but then reproduces the *mutant* code
+  almost perfectly (99.8% in generation 2, 99.9% in generation 3).
+  Fecundity of *a* code is not fecundity of *the* code.
+- A membrane with unpinned sites collapses fast: 100% viable with
+  all sites coded, 61% at 75% pinned, 1% at 50%.
+
+### Round 3 — attractor codes
+
+- **No collapse onto a few codes:** 500 random codes land on 500
+  distinct outcomes at κ=1. The attractor is a *smoothness class*:
+  the set of blocky codes. Large, but structured.
+- **The dynamics smooth domain walls:** a random code has ~24.5 runs
+  (blocks). After one generation at κ=1: **9.3 runs**. At κ=2:
+  **4.6 runs**.
+- Travel: 8.3 bits at κ=1, 14.1 bits at κ=2.
+- **At κ=2 the end state is consensus:** the largest attractor is
+  all-ones, then all-zeros. The code is gone, replaced by a single
+  bit.
+- Strong pinning (a=2) preserves the code: travel 0.56 bits.
+- Bit fraction stays ~0.50 overall: no bias in content. The
+  selection is on wall count, not on what the code says.
+
+### Round 4 — the constant, pinned at 0.67
+
+- Fine r = κ/a grid at four pinning strengths, 500 trials per point.
+- At fixed 200 steps the collapse FAILS in the transition zone
+  (viable spread up to 0.57 at r = 0.65; r₅₀ drifts 0.738 → 0.633 as
+  a grows). Fidelity still collapses (spread ≤ 0.065) — viability,
+  a threshold on the fidelity distribution, amplifies the residual.
+- Mechanism: the dynamics in rescaled time τ = a·t depend only on r
+  and σ. Fixed steps meant different rescaled times per a (5 → 30),
+  so stronger pinning gave coupling more time to erase the code.
+- At fixed rescaled time (τ = 10) the collapse is exact: viable
+  spread ≤ 0.054 at every r, fidelity spread ≤ 0.008, and
+  **r₅₀ = 0.669 / 0.672 / 0.671 / 0.672**. The threshold is sharp:
+  viable 0.94 at r = 0.6, 0.64 at 0.65, 0.31 at 0.7, 0.07 at 0.8.
+
+## Files
+
+- `sim.py` — round 1 (noise sweep, coupling sweep, pinning, relaxation).
+- `sim2.py` — round 2 (phase diagram, lineages, heterogeneous
+  membrane, relaxation length).
+- `sim3.py` — round 3 first attempt. Design error, kept for the
+  record: it started codes with σ=0, and an exact code is a fixed
+  point of the dynamics, so nothing moved. Do not use it as a result.
+- `sim3b.py` — round 3 corrected (σ=0.5, like a real copy).
+- `sim4.py` — round 4 (fine r = κ/a grid, fixed 200 steps — the
+  collapse FAILS in the transition zone, which exposes the rescaled
+  time).
+- `sim4b.py` — round 4b (same grid, rescaled time τ = 10 fixed —
+  the collapse holds and r₅₀ = 0.67).
+- `results.md` — full write-up of all four rounds, assertions vs
+  measured, and the honest limits.
+
+## Run
+
+```sh
+python3 sim.py    # round 1
+python3 sim2.py   # round 2 (phase diagram, lineages)
+python3 sim3b.py  # round 3 corrected (attractor codes)
+python3 sim4.py   # round 4 (fine r grid, fixed steps)
+python3 sim4b.py  # round 4b (same grid, rescaled time fixed)
+```
+
+Standard library + NumPy only. Seeds are fixed in each script.
+
+## Honest limits
+
+- Classical phase toy, no DNA chemistry, no metabolism, no energy.
+- The child is seeded from the parent by hand; pinning is imposed,
+  not emergent.
+- Tests the logic of copying across a membrane, not life.
+
+## Licence
+
+Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP).
+SPDX-License-Identifier: AGPL-3.0-only. See `LICENSE`.
