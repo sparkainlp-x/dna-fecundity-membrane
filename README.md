@@ -98,6 +98,25 @@ through strength.
   **r₅₀ = 0.669 / 0.672 / 0.671 / 0.672**. The threshold is sharp:
   viable 0.94 at r = 0.6, 0.64 at 0.65, 0.31 at 0.7, 0.07 at 0.8.
 
+### Round 5 — long lineages, universality, basins, noise
+
+- **No error catastrophe.** Over 10 generations (κ=0.5, a=1) each
+  generation copies its parent at ~0.99, while the original erodes
+  slower and slower (0.988 → 0.915; per-generation loss falls from
+  0.011 to 0.006 as the walls vanish). The mean code is still 91.5%
+  the original at generation 10, but only ~61% of lineages are still
+  viable — the population thins, the code does not collapse.
+- **r₅₀ = 0.67 is universal in code length:** 0.681 / 0.673 / 0.676
+  for N = 24 / 48 / 96.
+- **Basins are narrow.** Flipping 1 bit of a code sends it to a
+  different attractor 71% of the time (same-attractor rate 0.288);
+  8+ flipped bits never share an attractor. The dynamics amplify
+  small differences: 1 flipped bit becomes 1.6 bits of outcome
+  difference. The attractor landscape is rugged.
+- **The boundary is a surface in (r, σ):** r₅₀ = 0.699 at σ=0.25,
+  0.670 at σ=0.5, below 0.55 at σ=1.0 (where even r=0.55 gives only
+  14% viable). 0.67 is the σ=0.5 slice.
+
 ## Files
 
 - `sim.py` — round 1 (noise sweep, coupling sweep, pinning, relaxation).
@@ -112,6 +131,8 @@ through strength.
   time).
 - `sim4b.py` — round 4b (same grid, rescaled time τ = 10 fixed —
   the collapse holds and r₅₀ = 0.67).
+- `sim5.py` — round 5 (10-generation lineages, N dependence,
+  basin structure, σ dependence of r₅₀).
 - `results.md` — full write-up of all four rounds, assertions vs
   measured, and the honest limits.
 
@@ -123,6 +144,7 @@ python3 sim2.py   # round 2 (phase diagram, lineages)
 python3 sim3b.py  # round 3 corrected (attractor codes)
 python3 sim4.py   # round 4 (fine r grid, fixed steps)
 python3 sim4b.py  # round 4b (same grid, rescaled time fixed)
+python3 sim5.py   # round 5 (lineages, N, basins, sigma)
 ```
 
 Standard library + NumPy only. Seeds are fixed in each script.

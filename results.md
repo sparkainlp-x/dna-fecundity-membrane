@@ -324,3 +324,100 @@ Fidelity spread across a at fixed r: <= 0.008 everywhere.
   dies when coupling gets enough rescaled time to smooth the walls.
 - The threshold is sharp in r: viable 0.94 at r=0.6, 0.64 at r=0.65,
   0.31 at r=0.7, 0.07 at r=0.8 (tau=10, all a).
+
+---
+
+# Round 5 — long lineages, universality, basins, noise
+
+Date: 2026-12-06. Code: `sim5.py` (seed 6, 500 trials/lineages per
+point). tau = 10 (rescaled time) unless noted.
+
+## E1: 10-generation lineages (sigma=0.5)
+
+| gen | kappa=0.5, a=1: F_vs_parent / F_vs_orig / viable | kappa=1, a=2: F_vs_parent / F_vs_orig / viable |
+|-----|--------------------------------------------------|-------------------------------------------------|
+| 1 | 0.988 / 0.988 / 1.000 | 0.987 / 0.987 / 1.000 |
+| 2 | 0.989 / 0.977 / 0.994 | 0.990 / 0.977 / 0.994 |
+| 3 | 0.990 / 0.968 / 0.986 | 0.990 / 0.968 / 0.986 |
+| 4 | 0.991 / 0.958 / 0.952 | 0.991 / 0.959 / 0.950 |
+| 5 | 0.991 / 0.950 / 0.916 | 0.993 / 0.952 / 0.916 |
+| 6 | 0.993 / 0.943 / 0.868 | 0.992 / 0.944 / 0.862 |
+| 7 | 0.992 / 0.935 / 0.804 | 0.993 / 0.937 / 0.802 |
+| 8 | 0.993 / 0.928 / 0.736 | 0.994 / 0.931 / 0.752 |
+| 9 | 0.993 / 0.921 / 0.662 | 0.994 / 0.925 / 0.702 |
+| 10 | 0.994 / 0.915 / 0.608 | 0.994 / 0.919 / 0.648 |
+
+## E2: r_50 vs code length N (a=1, tau=10, sigma=0.5)
+
+| N | viable at r=0.55 / 0.6 / 0.65 / 0.7 / 0.75 | r_50 |
+|---|---------------------------------------------|------|
+| 24 | 0.996 / 0.904 / 0.662 / 0.402 / 0.270 | 0.681 |
+| 48 | 0.998 / 0.940 / 0.656 / 0.324 / 0.132 | 0.673 |
+| 96 | 1.000 / 0.992 / 0.716 / 0.296 / 0.074 | 0.676 |
+
+## E3: basin structure (kappa=1, a=1, tau=10, sigma=0.5)
+
+Same copy noise for both codes, so any outcome difference comes
+from the flipped bits. k = bits flipped in the starting code.
+
+| k flipped | same attractor | Hamming(outcomes) |
+|-----------|----------------|-------------------|
+| 1 | 0.288 | 1.60 bits |
+| 2 | 0.092 | 3.01 bits |
+| 4 | 0.006 | 5.48 bits |
+| 8 | 0.000 | 9.95 bits |
+| 16 | 0.000 | 16.25 bits |
+
+## E4: r_50 vs copy noise sigma (a=1, tau=10, N=48)
+
+| sigma | viable at r=0.55 / 0.6 / 0.65 / 0.7 / 0.75 | r_50 |
+|-------|---------------------------------------------|------|
+| 0.25 | 1.000 / 1.000 / 0.832 / 0.494 / 0.244 | 0.699 |
+| 0.50 | 1.000 / 0.932 / 0.632 / 0.296 / 0.114 | 0.670 |
+| 1.00 | 0.140 / 0.086 / 0.042 / 0.008 / 0.012 | < 0.55 (no crossing in grid) |
+
+## Assertions vs measured
+
+- E1 F_vs_orig decays ~linearly and crosses 0.90 around gen 8-10;
+  F_vs_parent stays ~0.99: PARTIAL. F_vs_parent holds (0.988-0.994
+  throughout). But the decay is NOT linear — it SLOWS: per-gen loss
+  -0.011, -0.009, -0.010, -0.008, -0.007, -0.008, -0.007, -0.007,
+  -0.006. F_vs_orig is still 0.915 at gen 10 — the 0.90 crossing
+  has NOT happened. No sharp error catastrophe: the lineage
+  asymptotes toward a blocky code as the walls vanish. The mean
+  stays above threshold while the viable fraction falls (0.608 at
+  gen 10) — the distribution widens. Bonus: the two configs share
+  r=0.5 and their lineages are nearly identical (0.915 vs 0.919 at
+  gen 10) — the r-collapse holds across generations too.
+- E2 r_50 N-independent within +-0.03: HOLDS, decisively. 0.681 /
+  0.673 / 0.676 — within 0.008. The constant 0.67 is universal in
+  code length.
+- E3 1-bit flips usually land on the same attractor (agreement >
+  0.5); 8+ bit flips rarely do (< 0.1): PARTIAL. The fall holds and
+  8+ is 0.000 — but 1-bit agreement is only 0.288, NOT > 0.5.
+  Basins are NARROW: a single flipped bit usually sends the code to
+  a different attractor (71% of the time). The dynamics AMPLIFY
+  small differences: 1 flipped bit becomes 1.60 bits of outcome
+  difference. The attractor landscape is rugged — many nearby
+  attractors, small basins.
+- E4 r_50 decreases as sigma increases: HOLDS. 0.699 (sigma=0.25)
+  -> 0.670 (sigma=0.5) -> < 0.55 (sigma=1.0, where even r=0.55
+  gives only 14% viable). The boundary is a surface in (r, sigma):
+  0.67 is the sigma=0.5 slice.
+
+## Reading
+
+- Fecundity lives in a region of (r, sigma) space, bounded by
+  r_50(sigma): ~0.70 at sigma=0.25, 0.67 at sigma=0.5, below 0.55
+  at sigma=1.0. The constant 0.67 is the sigma=0.5 slice, universal
+  in N.
+- A lineage does not die in a catastrophe. It erodes: each
+  generation copies its parent well (F_vs_parent ~0.99) while the
+  original drifts, slower and slower as the walls disappear. After
+  10 generations the mean code is still 91.5% the original, but
+  only ~61% of lineages are still viable — the lineage population
+  thins rather than the code collapsing.
+- The attractor landscape is rugged, not smooth: flipping one bit
+  usually changes the destination. That is why round 3 found 500
+  distinct attractors for 500 codes — every code has (nearly) its
+  own attractor, and neighbours in code space do not share it.
