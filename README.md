@@ -117,6 +117,32 @@ through strength.
   0.670 at σ=0.5, below 0.55 at σ=1.0 (where even r=0.55 gives only
   14% viable). 0.67 is the σ=0.5 slice.
 
+### Round 8 / v0.3.0 — DNA slide in hexagons: superposition, species,
+calibration, long horizon (2026-12-10, local only)
+
+**1/8 claims PASS (S1, vacuous); 7 FAIL — kept in the record.**
+
+- The code slides on a 48-cell honeycomb torus (degree 6) instead
+  of the 1D ring. **r_50(hex, per-edge κ/a) = 0.342** — in NEITHER
+  frozen window: total-strength rival 0.22, per-edge rival 0.67.
+  Neither scaling governs the hex boundary.
+- The hex does NOT smooth walls in one generation (w 0.502 → 0.501
+  at r_tot=0.5; 0.499 → 0.495 at r_tot=1.0). Wall smoothing needs
+  strong per-edge coupling, not total.
+- **Geometry, not feedback, delivers the long horizon:** the hex
+  control lineage is still 0.868 viable at generation 30
+  (F_vs_orig 0.944); the ring had thinned to 0.608 by generation 10.
+- **The calibrator port fails here, cleanly:** anchor, coupling,
+  and both levers are indistinguishable from control at gen 30
+  (viable 0.868 / 0.876 / 0.872 vs 0.868; D 0.889 / 0.888 / 0.886
+  vs 0.889). Deltas saturated 22/30 gens; ±5% authority cannot
+  steer a D that marches monotonically away from target.
+- Species (blocky vs random master) makes no difference at
+  r_tot=0.5 (F 0.999 vs 0.998); cross-species attraction at
+  a_x=0.5a is nil (excess +0.001 at d=6 and d=24). Wiring mixture
+  is uninformative at this r_tot (both wirings viable 1.000).
+- Full write-up: `results_v0.3.0.md` (prereg `prereg_v0.3.0.md`).
+
 ## Files
 
 - `sim.py` — round 1 (noise sweep, coupling sweep, pinning, relaxation).
@@ -133,6 +159,15 @@ through strength.
   the collapse holds and r₅₀ = 0.67).
 - `sim5.py` — round 5 (10-generation lineages, N dependence,
   basin structure, σ dependence of r₅₀).
+- `sim6.py` — round 6 (heat sweep, r_50 vs heat, delivery test).
+- `sim7.py` — round 7 (pin eta_c: fine sweep + finite size, seed 8).
+- `sim7b.py` — round 7b (extended grid to eta=0.75, seed 9).
+- `sim8.py` — round 8 / v0.3.0 (hexagon lattice, wiring mixture,
+  master-pattern species, cross-species attraction, calibration
+  lineages over 30 generations, seed 10).
+- `test_sim8.py` — v0.3.0 tests (10 passed).
+- `prereg_v0.3.0.md` — frozen claims before measuring.
+- `results_v0.3.0.md` + `results_v0.3.0.json` — measured results.
 - `results.md` — full write-up of all four rounds, assertions vs
   measured, and the honest limits.
 
@@ -145,6 +180,11 @@ python3 sim3b.py  # round 3 corrected (attractor codes)
 python3 sim4.py   # round 4 (fine r grid, fixed steps)
 python3 sim4b.py  # round 4b (same grid, rescaled time fixed)
 python3 sim5.py   # round 5 (lineages, N, basins, sigma)
+python3 sim6.py   # round 6 (heat sweep, r_50 vs heat, delivery test)
+python3 sim7.py   # round 7 (pin eta_c: fine sweep + finite size, seed 8)
+python3 sim7b.py  # round 7b (extended grid to eta=0.75, seed 9)
+python3 sim8.py   # round 8 / v0.3.0 (hexagons, species, calibration, seed 10)
+python3 -m pytest test_sim8.py -q  # v0.3.0 tests (10 passed)
 ```
 
 Standard library + NumPy only. Seeds are fixed in each script.
