@@ -143,6 +143,40 @@ calibration, long horizon (2026-12-10, local only)
   is uninformative at this r_tot (both wirings viable 1.000).
 - Full write-up: `results_v0.3.0.md` (prereg `prereg_v0.3.0.md`).
 
+### Round 9 / v0.4.0 — species, attraction, and superposition NEAR
+the hex boundary (2026-12-10, local only)
+
+**5/5 claims PASS** — and the seed-12 re-run passes all five too.
+
+- All three v0.3.0 unanswered questions rerun at the boundary
+  (per-edge κ/a = 0.34, r_tot = 2.04, frozen from the v0.3.0
+  r_50 = 0.342): **species matters enormously** (blocky master
+  F 1.000 / viable 1.000 vs random masters pooled 0.830 / 0.184;
+  gaps 0.170 / 0.816); **cross-species attraction is real in the
+  contested regime** (0.5a pull: excess +0.130 at d=6, +0.101 at
+  d=24; at d=6 it also lifts fidelity-to-own 0.843 → 0.956, while
+  at d=24 a full-strength pull drops it 0.862 → 0.772); **the
+  wiring mixture interpolates exactly** (viable 0.048 → 0.270
+  from ring to hex, monotone, midpoint 0.003 from linear).
+- **The stripe attractor shields the code completely:** cross-pull
+  excess exactly 0.000 on the stripe master at both distances.
+  A code in a strong attractor cannot be pulled at all; a code
+  being erased can be pulled substantially.
+- **Walls move at the boundary** (w 0.502 → 0.313), unlike at
+  r_tot = 0.5 — wall smoothing needs strong per-edge coupling.
+- **The lineage thins, it does not collapse:** viable 0.282 →
+  0.002 over 30 generations at the boundary, but the mean code
+  plateaus at F_vs_orig 0.763 (late slope −0.0016/gen) — no error
+  catastrophe.
+- **No stable direction for attraction:** the d=6 vs d=24 excess
+  ordering flips between master samples and seeds, so neither
+  "grows with distance" nor "stronger toward near" is a law.
+  The prereg dropped the direction bar before measuring, on pilot
+  evidence. One random master in five stays 0.82 viable at the
+  boundary while the rest collapse — which masters survive is a
+  new open question.
+- Full write-up: `results_v0.4.0.md` (prereg `prereg_v0.4.0.md`).
+
 ## Files
 
 - `sim.py` — round 1 (noise sweep, coupling sweep, pinning, relaxation).
@@ -168,6 +202,14 @@ calibration, long horizon (2026-12-10, local only)
 - `test_sim8.py` — v0.3.0 tests (10 passed).
 - `prereg_v0.3.0.md` — frozen claims before measuring.
 - `results_v0.3.0.md` + `results_v0.3.0.json` — measured results.
+- `sim9.py` — round 9 / v0.4.0 (species, attraction, and
+  superposition NEAR the hex boundary, κ/a = 0.34, control-only
+  30-generation lineage, seed 11; reuses sim8's machinery).
+- `test_sim9.py` — v0.4.0 tests (9 passed).
+- `prereg_v0.4.0.md` — frozen claims before measuring (two
+  pilot-driven design fixes recorded before the scored run).
+- `results_v0.4.0.md` + `results_v0.4.0.json` — measured results
+  (5/5 PASS; seed-12 re-run passes all five too).
 - `results.md` — full write-up of all four rounds, assertions vs
   measured, and the honest limits.
 
@@ -185,6 +227,8 @@ python3 sim7.py   # round 7 (pin eta_c: fine sweep + finite size, seed 8)
 python3 sim7b.py  # round 7b (extended grid to eta=0.75, seed 9)
 python3 sim8.py   # round 8 / v0.3.0 (hexagons, species, calibration, seed 10)
 python3 -m pytest test_sim8.py -q  # v0.3.0 tests (10 passed)
+python3 sim9.py   # round 9 / v0.4.0 (near the hex boundary, seed 11)
+python3 -m pytest test_sim9.py -q  # v0.4.0 tests (9 passed)
 ```
 
 Standard library + NumPy only. Seeds are fixed in each script.
